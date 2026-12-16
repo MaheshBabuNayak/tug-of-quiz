@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+/* TUG OF WAR ARENA */
+
+.tug-arena {
+  margin: 30px 0;
+  padding: 25px;
+  background: #f8fafc;
+  border-radius: 18px;
+  border: 2px solid #e2e8f0;
+}
+
+.tug-team {
+  display: inline-block;
+  width: 50%;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.team-a h3 {
+  color: #2563eb;
+}
+
+.team-b h3 {
+  color: #dc2626;
+}
+
+.rope-track {
+  position: relative;
+  height: 14px;
+  background: #d6b47a;
+  border-radius: 20px;
+  margin: 30px 0 15px;
+}
+
+.rope {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 32px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.8s ease-in-out;
+  z-index: 2;
+}
+
+.rope-status {
+  text-align: center;
+  font-weight: bold;
+  color: #334155;
+}
+
+
+/* ===== TUG OF QUIZ CARTOON ARENA ===== */
+
+.tug-arena {
+  margin: 25px 0;
+  padding: 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #eef6ff, #fff2e9);
+  border: 2px solid #dce8f5;
+  overflow: hidden;
+}
+
+.arena-scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.arena-team {
+  flex: 1;
+  padding: 12px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.blue-team {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.red-team {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.arena-team h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.arena-team strong {
+  display: block;
+  font-size: 30px;
+}
+
+.cartoon-players {
+  font-size: 30px;
+  margin-top: 5px;
+}
+
+.arena-vs {
+  font-weight: 900;
+  color: #64748b;
+  font-size: 17px;
+}
+
+.pull-message {
+  text-align: center;
+  font-weight: 800;
+  margin: 22px 0;
+  color: #334155;
+  animation: message-pop 1.5s ease-in-out infinite;
+}
+
+.tug-ground {
+  position: relative;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    to bottom,
+    #d9f0ff 0%,
+    #d9f0ff 65%,
+    #b9e5a2 65%,
+    #b9e5a2 100%
+  );
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.cartoon-team {
+  display: flex;
+  gap: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.cartoon-person {
+  font-size: 38px;
+  animation: character-pull 0.7s ease-in-out infinite alternate;
+}
+
+.cartoon-red .cartoon-person {
+  animation-delay: 0.3s;
+}
+
+.rope-system {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 12px;
+  z-index: 3;
+}
+
+.rope-line {
+  position: absolute;
+  width: 100%;
+  height: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    #9a642e,
+    #d6a15b 8px,
+    #9a642e 16px
+  );
+  box-shadow: 0 3px 3px #0003;
+}
+
+.rope-knot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  transition: left 0.9s cubic-bezier(.2,.8,.3,1);
+  filter: drop-shadow(0 3px 3px #0003);
+}
+
+.finish-line {
+  position: absolute;
+  height: 100%;
+  width: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    white 0 8px,
+    #64748b 8px 16px
+  );
+  opacity: 0.8;
+}
+
+.left-line {
+  left: 12%;
+}
+
+.right-line {
+  right: 12%;
+}
+
+.arena-labels {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 12px;
+  margin-top: 12px;
+  color: #475569;
+}
+
+@keyframes character-pull {
+  from {
+    transform: rotate(-8deg) translateY(0);
+  }
+  to {
+    transform: rotate(8deg) translateY(-5px);
+  }
+}
+
+@keyframes message-pop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 480px) {
+  .tug-arena {
+    padding: 12px;
+  }
+
+  .cartoon-person {
+    font-size: 27px;
+  }
+
+  .arena-team strong {
+    font-size: 24px;
+  }
+
+  .tug-ground {
+    height: 105px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartoon-person,
+  .pull-message {
+    animation: none;
+  }
+
+  .rope-knot {
+    transition: none;
+  }
+}
