@@ -25,6 +25,10 @@ import {
 import "./App.css";
 import * as XLSX from "xlsx";
 
+// Use Render in production and localhost during local development.
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
+
+
 function App() {
   const [gameCode, setGameCode] = useState("");
   const [questions, setQuestions] = useState<any[]>(() => {
@@ -128,7 +132,7 @@ async function handleQuestionUpload(e: ChangeEvent<HTMLInputElement>) {
     formData.append("file", file);
 
     const response = await fetch(
-      "http://localhost:4000/api/admin/question-bank/upload",
+      `${API_BASE_URL}/api/admin/question-bank/upload`,
       {
         method: "POST",
         headers: {
@@ -174,7 +178,7 @@ useEffect(() => {
   e.preventDefault();
 
   try {
-    const response = await fetch("http://localhost:4000/api/admin/login", {
+    const response = await fetch(`${API_BASE_URL}/api/admin/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -254,7 +258,7 @@ if (!token) {
     
 
     const response = await fetch(
-      "http://localhost:4000/api/admin/games",
+      `${API_BASE_URL}/api/admin/games`,
       {
         method: "POST",
         headers: {
@@ -333,7 +337,7 @@ async function handleCreatePlayerGame(e: FormEvent<HTMLFormElement>) {
   try {
     setGameLoading(true);
 
-    const response = await fetch("http://localhost:4000/api/games", {
+    const response = await fetch(`${API_BASE_URL}/api/games`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -372,7 +376,7 @@ async function handleCreatePlayerGame(e: FormEvent<HTMLFormElement>) {
 async function fetchQuestionBankCount() {
   try {
     const response = await fetch(
-      "http://localhost:4000/api/question-bank"
+      `${API_BASE_URL}/api/question-bank`
     );
 
     const data = await response.json();
@@ -404,7 +408,7 @@ async function handlePlayerJoin(e: FormEvent<HTMLFormElement>) {
 
   try {
     const response = await fetch(
-      `http://localhost:4000/api/games/${code}/join`,
+      `${API_BASE_URL}/api/games/${code}/join`,
       {
         method: "POST",
         headers: {
@@ -459,7 +463,7 @@ async function handleSubmitAnswer() {
     setSubmitting(true);
 
     const response = await fetch(
-      "http://localhost:4000/api/player/answer",
+      `${API_BASE_URL}/api/player/answer`,
       {
         method: "POST",
         headers: {
@@ -514,7 +518,7 @@ async function handleOpenGames() {
     }
 
     const response = await fetch(
-      `http://localhost:4000/api/admin/games/${savedGame.gameCode}`,
+      `${API_BASE_URL}/api/admin/games/${savedGame.gameCode}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -546,7 +550,7 @@ async function fetchAdminStats() {
     }
 
     const response = await fetch(
-      "http://localhost:4000/api/admin/stats",
+      `${API_BASE_URL}/api/admin/stats`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -598,7 +602,7 @@ async function handleStartGame() {
 }
 
     const response = await fetch(
-      `http://localhost:4000/api/admin/games/${gameDetails.code}/start`,
+      `${API_BASE_URL}/api/admin/games/${gameDetails.code}/start`,
       {
         method: "POST",
         headers: {
@@ -615,7 +619,7 @@ async function handleStartGame() {
 
     // Fetch the latest game details
     const updatedResponse = await fetch(
-      `http://localhost:4000/api/admin/games/${gameDetails.code}`,
+      `${API_BASE_URL}/api/admin/games/${gameDetails.code}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -643,7 +647,7 @@ useEffect(() => {
 
   if (!token) return;
 
-  const socket = io("http://localhost:4000");
+  const socket = io(`${API_BASE_URL}`);
 
   socket.on("connect", () => {
     socket.emit("player:watch", {
@@ -668,7 +672,7 @@ useEffect(() => {
 
   if (!token) return;
 
-  const socket = io("http://localhost:4000");
+  const socket = io(`${API_BASE_URL}`);
 
   socket.on("connect", () => {
     console.log("Admin socket connected:", socket.id);
